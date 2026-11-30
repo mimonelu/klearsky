@@ -29,6 +29,11 @@ export default async function (
     return Error("apiError")
   }
   const result = await response.json()
+    .then((value) => value)
+    .catch((error) => error)
+  if (result instanceof Error) {
+    return Error("apiError")
+  }
   if (result?.url == null) {
     return Error("noUrl")
   }

@@ -185,10 +185,17 @@ async function activate (type: string) {
     return
   }
   const url = response.url
+  let json: any = response
   if (response instanceof Response) {
-    response = await response.json()
+    json = await response.json()
+      .then((value) => value)
+      .catch((error) => error)
+    if (json instanceof Error) {
+      mainState.openErrorPopup(json, "APICallWrapper/activate")
+      return
+    }
   }
-  Util.displayJson(response, url)
+  Util.displayJson(json, url)
 }
 </script>
 

@@ -31,7 +31,7 @@ export default async function (
 }
 
 async function fetchLogAudit (url: string): Promise<Error | undefined | any> {
-  const log = await Util.fetchWithTimeout(url)
+  const log: Error | Response = await Util.fetchWithTimeout(url)
     .then((value) => value)
     .catch((error) => error)
   if (log instanceof Error) {
@@ -44,7 +44,12 @@ async function fetchLogAudit (url: string): Promise<Error | undefined | any> {
     return Error("apiError")
   }
   const logJson = await log.json()
+    .then((value) => value)
+    .catch((error) => error)
   $log("log/audit", logJson)
+  if (logJson instanceof Error) {
+    return logJson
+  }
 
   // TODO: 配列型以外では Sandbox で不具合が生じる可能性あり。要検証
   if (Array.isArray(logJson)) {
