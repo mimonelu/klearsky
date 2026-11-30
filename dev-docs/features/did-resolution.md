@@ -7,6 +7,7 @@
 - `Util.getPdsEndpoint` に集約している。監査ログ、外部リゾルバの応答（`didDocument` を持つ）、DID ドキュメントそのもののどれでも受け取れる
 - DID ドキュメントの `service` の順序は保証されない。先頭を使わず、ID（`#atproto_pds` または `<DID>#atproto_pds`）と型（`AtprotoPersonalDataServer`）で探す
 - 監査ログは、無効化された操作を除いた最新の操作から読む。旧形式の作成操作（`type: "create"`）は `services` ではなく `service` に URL を持つ
+  - ハンドル履歴では、無効化された操作も区別せずに表示する。無効化は、上位のローテーション鍵が 72 時間以内に操作を上書きした時（乗っ取りからの復旧など）にしか起きず、ほぼ存在しないため対応していない
 - 自分のセッションの PDS の URL（`__pdsUrl`）も、getSession の `didDoc` から同じ関数で取り出す。@atproto/api が `persistSession` に渡すセッションには `didDoc` がないため、値が入るのは自動ログイン時（resumeSession の応答）だけ
 
 ## 取得の重複
