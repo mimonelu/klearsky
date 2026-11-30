@@ -191,6 +191,14 @@ function searchUrl () {
 
 // 通常のリンクカード - standard.site
 
+// 発行元そのものへのリンクか（発行元の参照はあるが記事の参照が無い）
+// カード本体と同じ内容になるため、standard.site の欄を出さない
+const isStandardSitePublicationLink = computed((): boolean => {
+  const uris = props.external.associatedRefs?.map((ref) => ref.uri) ?? []
+  return uris.some((uri) => uri.includes("/site.standard.publication/")) &&
+    !uris.some((uri) => uri.includes("/site.standard.document/"))
+})
+
 const isSourceDomainMismatched = computed((): boolean => {
   const sourceUri = props.external.source?.uri
   if (sourceUri == null) {
@@ -287,7 +295,7 @@ function openSourceUrl () {
 
       <!-- 通常のリンクカード - standard.site -->
       <div
-        v-if="external.source"
+        v-if="external.source && !isStandardSitePublicationLink"
         class="external__source"
         role="link"
         tabindex="0"

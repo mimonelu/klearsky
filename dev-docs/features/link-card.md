@@ -14,6 +14,12 @@ cardyb の `/v1/extract`（OGP の取得に使っているもの）が返す `as
 
 アクターステータスのリンクカードにも同じ参照を書いている。
 
+## 発行元そのものへのリンク
+
+発行元のトップページ（例: `https://dad.offprint.app/`）へのリンクでは、`associatedRefs` に `site.standard.publication` だけが入り、`site.standard.document` は入らない。このときリンクカード本体のタイトルと説明が `source` と同じ値になるため、`source` の欄（standard.site の欄）を出さない。
+
+判定は URL の比較ではなく、参照のコレクションで行う。リンクの URL と `source.uri` は末尾のスラッシュやクエリーの有無で表記が揃わないため。公式アプリも同じ条件で、発行元専用のカード（アイコン、名前、説明、購読ボタン）に切り替えている。
+
 ## 表示側で返る項目（2026-11-30 時点）
 
 - ポストの取得では `viewExternal` に `createdAt`、`readingTime`、`source`（発行元の名前・アイコン・テーマ色）、`associatedProfiles` などが返る。テーマ色と `updatedAt` は無いことがある
