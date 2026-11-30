@@ -23,6 +23,7 @@ export default async function (
         title: embed.title ?? "",
         description: embed.description ?? "",
         thumb: embed.thumb as unknown as BlobRef,
+        associatedRefs: embed.associatedRefs,
       },
     }
   }

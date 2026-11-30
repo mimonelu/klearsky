@@ -74,6 +74,7 @@ Klearsky は AT Protocol（Bluesky）向けの Web クライアント（Vue 3 + 
 - [features/video-upload.md](dev-docs/features/video-upload.md) — 動画のアップロード（`createVideo`）のトークン、本文の読み方、失敗の理由の表示、処理済みの動画（409）。動画の投稿処理を変更する時に読む
 - [features/font.md](dev-docs/features/font.md) — 全体のフォントの指定順序、日本語表示時だけの和文フォント、欧文に Inter を使わない理由。フォントの指定を変更する時に読む
 - [features/view-count.md](dev-docs/features/view-count.md) — 自分のポストの閲覧数（`viewCount`）の返り方、表示位置と条件、省かれた応答での値の扱い。閲覧数の表示を変更する時に読む
+- [features/link-card.md](dev-docs/features/link-card.md) — リンクカードの Atmosphere レコードの参照（`associatedRefs`）を投稿時に書く理由と取得元、表示側で返る項目。リンクカードの作成や表示を変更する時に読む
 
 ## ドキュメントの更新ルール
 

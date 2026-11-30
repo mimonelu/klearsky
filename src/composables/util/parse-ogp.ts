@@ -1,3 +1,4 @@
+import type { ComAtprotoRepoStrongRef } from "@atproto/api"
 import Util from "@/composables/util"
 import CONSTS from "@/consts/consts.json"
 
@@ -45,6 +46,13 @@ export default async function (
     preview: response.image,
   }
 
+  // Atmosphere レコードの参照
+  // cardyb が getEmbedExternalView と同じ参照を返す。対応するレコードが無いページでは null
+  const associatedRefs = toAssociatedRefs(response.associated_refs)
+  if (associatedRefs.length > 0) {
+    external.associatedRefs = associatedRefs
+  }
+
   // OGP画像の処理
   if (urlHasImage && imageFetchUrl) {
     const response =
@@ -83,6 +91,22 @@ export default async function (
   }
 
   return external
+}
+
+// 外部サービスの応答のため、形の正しい参照だけを残す
+function toAssociatedRefs (value: unknown): ComAtprotoRepoStrongRef.Main[] {
+  if (!Array.isArray(value)) {
+    return []
+  }
+  return value
+    .filter((ref: any) => typeof ref?.uri === "string" && typeof ref?.cid === "string")
+    .map((ref: any): ComAtprotoRepoStrongRef.Main => {
+      return {
+        $type: "com.atproto.repo.strongRef",
+        uri: ref.uri,
+        cid: ref.cid,
+      }
+    })
 }
 
 /* // TODO: 不要な処理と思われるためコメントアウト。要検討

@@ -119,6 +119,10 @@ type TTExternal = {
     description?: string
   }
 
+  // リンク先に対応する Atmosphere レコード（standard.site の記事など）の参照
+  // 投稿のレコードに書くと、AppView がリンクカードの View に記事の情報を付ける
+  associatedRefs?: import("@atproto/api").ComAtprotoRepoStrongRef.Main[]
+
   // プレビューリンクカード用
   preview?: string
 }
