@@ -17,15 +17,8 @@ export default async function (
   // `params.server` が指定されていない場合は所属PDSを取得
   if (params.server == null) {
     const logJson = await this.fetchLogAudit(params.did)
-    if (!(logJson instanceof Error) && logJson != null) {
-      host = (
-        Array.isArray(logJson)
-          // did:plc:
-          ? logJson[0]?.operation?.services?.atproto_pds?.endpoint
-
-          // did:plc: 以外
-          : logJson?.didDocument?.service?.[0]?.serviceEndpoint
-      ) ?? host
+    if (!(logJson instanceof Error)) {
+      host = Util.getPdsEndpoint(logJson) ?? host
     }
   }
   const url = `${host}/xrpc/${params.path}?${searchParams}`

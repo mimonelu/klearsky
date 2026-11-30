@@ -26,7 +26,10 @@ type TTSession = {
 
   // didDoc
   didDoc?: {
+    id?: string
     service?: Array<{
+      id?: string
+      type?: string
       serviceEndpoint?: string
     }>
   }

@@ -74,13 +74,10 @@ onMounted(async () => {
   // playlist が存在しない
   if (props.did != null && props.cid != null) {
     const logJson = await mainState.atp.fetchLogAudit(props.did)
-    if (!(logJson instanceof Error) && logJson != null) {
-      const host = Array.isArray(logJson)
-        // did:plc:
-        ? logJson[0]?.operation?.services?.atproto_pds?.endpoint
-
-        // did:plc: 以外
-        : logJson?.didDocument?.service?.[0]?.serviceEndpoint
+    const host = logJson instanceof Error
+      ? undefined
+      : Util.getPdsEndpoint(logJson)
+    if (host != null) {
       mediaUrl = `${host}/xrpc/com.atproto.sync.getBlob?did=${props.did}&cid=${props.cid}`
       prepare()
       emit("updateVideoType", "blob")

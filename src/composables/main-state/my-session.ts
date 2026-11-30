@@ -63,7 +63,7 @@ export default class MySession {
       status: newData.status ?? existing.status,
       __authType: authType, // ← 必ず明示的に設定
       __service: service ?? newData.__service ?? existing.__service ?? "",
-      __pdsUrl: newData.__pdsUrl ?? newData.didDoc?.service?.[0]?.serviceEndpoint ?? existing.__pdsUrl,
+      __pdsUrl: newData.__pdsUrl ?? Util.getPdsEndpoint(newData.didDoc) ?? existing.__pdsUrl,
       __avatar: newData.__avatar ?? existing.__avatar,
       __loggedinVersion: newData.__loggedinVersion ?? existing.__loggedinVersion ?? LOGGEDIN_VERSION,
     }

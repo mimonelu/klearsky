@@ -1,5 +1,8 @@
 import Util from "@/composables/util"
 
+// 取得中の URL ごとの結果（同じ DID の取得が同時に走らないよう、進行中の結果を共有する）
+const pendings = new Map<string, Promise<Error | undefined | any>>()
+
 export default async function (
   this: TIAtpWrapper,
   did: string
@@ -11,11 +14,23 @@ export default async function (
     // did:plc: 以外
     : `https://dev.uniresolver.io/1.0/identifiers/${did}`
 
-  // TODO: 読込中も考慮すること
-  let logJson: undefined | any = Util.cache.get("logAudit", url)
+  const logJson: undefined | any = Util.cache.get("logAudit", url)
   if (logJson != null) {
     return logJson
   }
+  const pending = pendings.get(url)
+  if (pending != null) {
+    return pending
+  }
+  const promise = fetchLogAudit(url)
+    .finally(() => {
+      pendings.delete(url)
+    })
+  pendings.set(url, promise)
+  return promise
+}
+
+async function fetchLogAudit (url: string): Promise<Error | undefined | any> {
   const log = await Util.fetchWithTimeout(url)
     .then((value) => value)
     .catch((error) => error)
@@ -28,7 +43,7 @@ export default async function (
   if (!log.ok) {
     return Error("apiError")
   }
-  logJson = await log.json()
+  const logJson = await log.json()
   $log("log/audit", logJson)
 
   // TODO: 配列型以外では Sandbox で不具合が生じる可能性あり。要検証

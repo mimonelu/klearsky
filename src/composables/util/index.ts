@@ -14,6 +14,7 @@ import fetchWithTimeout from "@/composables/util/fetch-with-timeout"
 import getAspectRatio from "@/composables/util/get-aspect-ratio"
 import getBlobCid from "@/composables/util/get-blob-cid"
 import getGraphemeLength from "@/composables/util/get-grapheme-length"
+import getPdsEndpoint from "@/composables/util/get-pds-endpoint"
 import getRkey from "@/composables/util/get-rkey"
 import getUserLanguage from "@/composables/util/get-user-language"
 import inheritQuoteCustom from "@/composables/util/inherit-quote-custom"
@@ -65,6 +66,7 @@ export default {
   getAspectRatio,
   getBlobCid,
   getGraphemeLength,
+  getPdsEndpoint,
   getRkey,
   getUserLanguage,
   inheritQuoteCustom,
