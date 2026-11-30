@@ -87,7 +87,15 @@ export default async function (
             if (response instanceof Error) {
               return response
             }
-            external = response
+
+            // NOTICE: プレビュー用の `preview` などをレコードに書かないよう、レキシコンの項目だけを渡す
+            external = {
+              uri: response.uri,
+              title: response.title,
+              description: response.description,
+              thumb: response.thumb,
+              associatedRefs: response.associatedRefs,
+            }
 
             // FYI: OGPを無視して値を書き換える場合
             // external.title = "これはリンクカードのタイトルです"
