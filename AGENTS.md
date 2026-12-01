@@ -76,11 +76,12 @@ Klearsky は AT Protocol（Bluesky）向けの Web クライアント（Vue 3 + 
 - [features/view-count.md](dev-docs/features/view-count.md) — 自分のポストの閲覧数（`viewCount`）の返り方、表示位置と条件、省かれた応答での値の扱い。閲覧数の表示を変更する時に読む
 - [features/link-card.md](dev-docs/features/link-card.md) — リンクカードの Atmosphere レコードの参照（`associatedRefs`）を投稿時に書く理由と取得元、発行元へのリンクで standard.site の欄を出さない条件、表示側で返る項目。リンクカードの作成や表示を変更する時に読む
 - [features/did-resolution.md](dev-docs/features/did-resolution.md) — 他のユーザーの DID の解決（監査ログと外部リゾルバ）、所属 PDS の取り出し方、did:web を自前で解決しない理由。DID や所属 PDS を扱う処理を変更する時に読む
+- [references/atproto-spaces.md](dev-docs/references/atproto-spaces.md) — Atproto Spaces（非公開データ）の仕組み、OAuth の権限（今の権限では使えず、変更が必須）、Klearsky で使う場合の方針（自分のデータだけを扱う）と制約。非公開データや `space:` の権限を扱う時に読む
 
 ## ドキュメントの更新ルール
 
 - `dev-docs/` は AI が管理する
 - 設計判断や注意点など、コードから読み取れない知見は `dev-docs/` に残す
-- 機能ごとの実装メモは `features/` に置き、本ファイルの索引に追記する
-- 外部仕様の調査結果そのものは置かず、Klearsky に関わる判断や注意点だけを残す
+- 機能ごとの実装メモは `features/` に置き、本ファイルの索引に追記する。外部仕様の調査結果そのものは置かず、Klearsky に関わる判断や注意点だけを残す
+- 未実装の機能に関わる外部仕様の調査結果は `references/` に置き、本ファイルの索引に追記する。調査日を明記し、Klearsky で使う場合の要件と制約を添える。実装したら、判断や注意点を `features/` に移す
 - 本ファイルには全作業で必要な情報だけを書き、詳細は `dev-docs/` に分離する
