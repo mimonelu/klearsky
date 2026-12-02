@@ -6,6 +6,7 @@ export default () => ({
   "klearsky": "Klearsky",
   "bluesky": "Bluesky",
   "collections": "Collections",
+  "atmosphere": "Atmosphere",
 
   // ============================================================================
   // COMMON ACTIONS & STATES
@@ -1050,6 +1051,13 @@ export default () => ({
   "handleHistory": "Handle-Änderungshistorie",
   "handleHistoryNoHandle": "Handle nicht gefunden",
   "handleHistoryNoEndpoint": "Verfügbarer Endpunkt nicht gefunden",
+
+  // ============================================================================
+  // ATMOSPHERE
+  // ============================================================================
+  "atmosphereArticles": "Artikel",
+  "atmosphereGalleries": "Galerien",
+  "atmosphereLivestreams": "Livestreams",
 
   // ============================================================================
   // FEED MIGRATION

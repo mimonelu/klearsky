@@ -12,6 +12,7 @@ import arrowLeft from "@/svg/arrow-left.svg?raw"
 import arrowRight from "@/svg/arrow-right.svg?raw"
 import arrowTop from "@/svg/arrow-top.svg?raw"
 import arrowUp from "@/svg/arrow-up.svg?raw"
+import article from "@/svg/article.svg?raw"
 import at from "@/svg/at.svg?raw"
 import bell from "@/svg/bell.svg?raw"
 import bellOff from "@/svg/bell-off.svg?raw"
@@ -141,6 +142,7 @@ const icons: { [k: string]: string } = {
   arrowRight,
   arrowTop,
   arrowUp,
+  article,
   at,
   bell,
   bellOff,

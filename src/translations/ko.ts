@@ -6,6 +6,7 @@ export default () => ({
   "klearsky": "Klearsky",
   "bluesky": "Bluesky",
   "collections": "Collections",
+  "atmosphere": "Atmosphere",
 
   // ============================================================================
   // COMMON ACTIONS & STATES
@@ -1050,6 +1051,13 @@ export default () => ({
   "handleHistory": "핸들 변경 이력",
   "handleHistoryNoHandle": "핸들을 찾을 수 없습니다",
   "handleHistoryNoEndpoint": "유효한 엔드포인트를 찾을 수 없습니다",
+
+  // ============================================================================
+  // ATMOSPHERE
+  // ============================================================================
+  "atmosphereArticles": "글",
+  "atmosphereGalleries": "갤러리",
+  "atmosphereLivestreams": "라이브",
 
   // ============================================================================
   // FEED MIGRATION

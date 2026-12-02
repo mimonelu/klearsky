@@ -644,6 +644,15 @@ export const state: MainState = reactive<MainState>({
   openLabelerSettingsPopup: openLabelerSettingsPopup,
   closeLabelerSettingsPopup: closeLabelerSettingsPopup,
 
+  // ポップアップ - Atmosphere ポップアップ
+  atmospherePopupProps: {
+    display: false,
+    did: undefined,
+    type: undefined,
+  },
+  openAtmospherePopup: openAtmospherePopup,
+  closeAtmospherePopup: closeAtmospherePopup,
+
   // ポップアップ - ラベル選択ポップアップ
   selectLabelsPopupDisplay: false,
   selectLabelsPopupType: "account",
@@ -2816,6 +2825,18 @@ function openLabelerSettingsPopup (labeler: TILabeler, focusIdentifier?: string)
 
 function closeLabelerSettingsPopup () {
   state.labelerSettingsPopupProps.display = false
+}
+
+// ポップアップ - Atmosphere ポップアップ
+
+function openAtmospherePopup (did: string, type: TTAtmosphereType) {
+  state.atmospherePopupProps.did = did
+  state.atmospherePopupProps.type = type
+  state.atmospherePopupProps.display = true
+}
+
+function closeAtmospherePopup () {
+  state.atmospherePopupProps.display = false
 }
 
 // ポップアップ - ラベル選択ポップアップ

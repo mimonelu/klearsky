@@ -6,6 +6,7 @@ export default () => ({
   "klearsky": "Klearsky",
   "bluesky": "Bluesky",
   "collections": "Collections",
+  "atmosphere": "Atmosphere",
 
   // ============================================================================
   // COMMON ACTIONS & STATES
@@ -1050,6 +1051,13 @@ export default () => ({
   "handleHistory": "Historique des pseudonymes",
   "handleHistoryNoHandle": "Pseudonyme introuvable",
   "handleHistoryNoEndpoint": "Point d'accès indisponible",
+
+  // ============================================================================
+  // ATMOSPHERE
+  // ============================================================================
+  "atmosphereArticles": "Articles",
+  "atmosphereGalleries": "Galeries",
+  "atmosphereLivestreams": "Directs",
 
   // ============================================================================
   // FEED MIGRATION

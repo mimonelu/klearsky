@@ -571,6 +571,15 @@ interface MainState {
   openLabelerSettingsPopup: (labeler: TILabeler, focusIdentifier?: string) => void
   closeLabelerSettingsPopup: () => void
 
+  // ポップアップ - Atmosphere ポップアップ
+  atmospherePopupProps: {
+    display: boolean
+    did?: string
+    type?: TTAtmosphereType
+  }
+  openAtmospherePopup: (did: string, type: TTAtmosphereType) => void
+  closeAtmospherePopup: () => void
+
   // ポップアップ - ラベル選択ポップアップ
   selectLabelsPopupDisplay: boolean
   selectLabelsPopupType: "account" | "post"

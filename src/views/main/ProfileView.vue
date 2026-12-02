@@ -4,6 +4,7 @@ import { RouterView, useRouter } from "vue-router"
 import { differenceInDays } from "date-fns"
 import ActivitySubscriptionItemTrigger from "@/components/next/ActivitySubscription/ActivitySubscriptionItemTrigger.vue"
 import ActorStatusLivePanel from "@/components/next/ActorStatus/ActorStatusLivePanel.vue"
+import AtmospherePopupTriggerList from "@/components/next/Atmosphere/AtmospherePopupTriggerList.vue"
 import AuthorHandle from "@/components/labels/AuthorHandle.vue"
 import AvatarButton from "@/components/next/Avatar/AvatarButton.vue"
 import BlockButton from "@/components/next/UserBlock/BlockButton.vue"
@@ -689,6 +690,9 @@ function removeThisPost () {
 
             <!-- プロフィールリンク -->
             <ProfileLinkList :links="mainState.currentProfile?.links" />
+
+            <!-- Atmosphere -->
+            <AtmospherePopupTriggerList />
 
             <!-- Collections -->
             <CollectionsContainer :key="mainState.currentProfile?.did" />

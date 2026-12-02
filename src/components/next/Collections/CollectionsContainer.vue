@@ -220,8 +220,14 @@ function toggle () {
   flex-direction: column;
   padding: 0 0.5rem;
 
+  // ラベルは左寄せ、開閉のアイコンだけ右端に寄せる
   &__button {
+    justify-content: flex-start;
     margin: 0 -0.5rem;
+
+    & > .svg-icon:last-child {
+      margin-left: auto;
+    }
   }
 
   &__count {
