@@ -1,12 +1,12 @@
 type TTSetting = {
   actorStatusLiveDisplay?: boolean
-  atmosphereDisplay?: boolean
   atprotoProxyAppBsky?: string
   autoTranslation?: boolean
   autoTranslationIgnoreLanguage?: string
   backgroundImage?: string
   backgroundOpacity?: number
   chatFetchInterval?: number
+  collectionsDisplay?: boolean
   colorTheme?: string
   contentLanguages?: Array<string>
   disableActionViaRepost?: Array<string>

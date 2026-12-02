@@ -5,7 +5,7 @@ export default () => ({
   "title": "Klearsky",
   "klearsky": "Klearsky",
   "bluesky": "Bluesky",
-  "atmosphere": "Ambiance",
+  "collections": "Collections",
 
   // ============================================================================
   // COMMON ACTIONS & STATES

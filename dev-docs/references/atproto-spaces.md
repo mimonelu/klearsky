@@ -52,7 +52,7 @@ AT Protocol に追加された、アクセス制御付きのデータの仕組�
 - コミットは署名されず、MAC（HMAC）で改ざんを検出する。鍵の共有に `#atproto_kem` を使う
 - レコードは 1 件 1 MiB まで。書き込みのレート制限は公開リポジトリとは別枠（`space-write-hour` / `space-write-day`）
 - Blob は通常の `com.atproto.repo.uploadBlob` でアップロードし、読むときは `com.atproto.space.getBlob` を使う
-- 公開リポジトリとは別物なので、space のコレクションは `describeRepo` に出ない（Atmosphere の欄にも出ない）
+- 公開リポジトリとは別物なので、space のコレクションは `describeRepo` に出ない（Collections 欄にも出ない）
 
 ## ポリシー
 
@@ -169,7 +169,7 @@ space host に対して呼ぶもの: `authorizeSpaceSync` `listWriters` `removeW
 - **OAuth の権限の変更が必須**。`client-metadata.json` の `scope` に `space:` の権限を追加する（今は `atproto transition:email transition:generic transition:chat.bsky` で、どれも space に届かない）。既存のユーザー全員に再認可が必要
 - 自分の repo だけなら `read_self` で足り、`read` は要らない。`space:*?authority=*&action=read_self` で、すべての space の列挙と自分の repo の読み取りができる。ただし `spaceType` と `authority` がともに `*` なので、同意画面で警告が出る。書き込むには space type を具体的に指定する。自分が authority の space を新しく作るには `manage=create` も要る
 - `listSpaces` に出るのは、自分が書き込んだか authority である space だけ。招待されただけの space は列挙できない
-- **他のユーザーがどの space にいるかは知る手段がない**（プロフィールページなどに出せない）。`listSpaces` は認証したアカウント自身の分しか返さず、他人を指定する手段がない。逆に、ある space に誰がいるかは writer set や space 内に書き出されたメンバー一覧でわかるが、その space の URI を知っていて、通行証を得られる（普通はメンバーである）ことが前提になる。ネットワーク全体の space の一覧もない（relay がないため）。わかるのは、公開リポジトリのレコードから「そのアプリを使っている」ことまで（Atmosphere の欄）
+- **他のユーザーがどの space にいるかは知る手段がない**（プロフィールページなどに出せない）。`listSpaces` は認証したアカウント自身の分しか返さず、他人を指定する手段がない。逆に、ある space に誰がいるかは writer set や space 内に書き出されたメンバー一覧でわかるが、その space の URI を知っていて、通行証を得られる（普通はメンバーである）ことが前提になる。ネットワーク全体の space の一覧もない（relay がないため）。わかるのは、公開リポジトリのレコードから「そのアプリを使っている」ことまで（Collections 欄）
 - CORS: Bluesky の PDS は space のメソッドに `access-control-allow-origin: *` を返す（GET で確認、プリフライトは未確認）。他の PDS は未確認
 - 中身を意味のある形で表示するには、space type ごとの Lexicon を理解する必要がある。汎用に見せられるのはレコードの生データ程度
 

@@ -1036,9 +1036,6 @@ function saveSettings () {
   if (state.settings[did].actorStatusLiveDisplay == null) {
     state.settings[did].actorStatusLiveDisplay = true
   }
-  if (state.settings[did].atmosphereDisplay == null) {
-    state.settings[did].atmosphereDisplay = true
-  }
   if (state.settings[did].atprotoProxyAppBsky == null) {
     state.settings[did].atprotoProxyAppBsky = ""
   }
@@ -1050,6 +1047,9 @@ function saveSettings () {
   }
   if (state.settings[did].chatFetchInterval == null) {
     state.settings[did].chatFetchInterval = 60000
+  }
+  if (state.settings[did].collectionsDisplay == null) {
+    state.settings[did].collectionsDisplay = false
   }
   if (state.settings[did].contentLanguages == null) {
     state.settings[did].contentLanguages = []

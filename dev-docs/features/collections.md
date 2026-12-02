@@ -1,16 +1,19 @@
-# Atmosphere
+# Collections
 
-プロフィールページで、対象アカウントのリポジトリにあるコレクションからドメイン名を列挙し、AT Protocol 上の Bluesky 以外のサービスへのリンクとして表示するセクション。
+プロフィールページで、対象アカウントのリポジトリにあるコレクションを NSID のドメインごとにまとめて列挙するセクション。各項目は、そのドメインをハンドルとするアカウントか、ドメインへのリンクになる。
 
 ## 構成
 
-- `src/components/next/Atmosphere/AtmosphereContainer.vue` — 一覧の表示と開閉（開閉状態は設定 `atmosphereDisplay` に保存）
+- `src/components/next/Collections/CollectionsContainer.vue` — 一覧の表示と開閉（開閉状態は設定 `collectionsDisplay` に保存）
+- 既定は閉じた状態。ほとんどの利用者にとって価値が低いため
+- 見出しは全言語で「Collections」とし、翻訳しない
 - 各項目はドメイン名とコレクション数を表示する。コレクション名を項目内に並べる案は画面が煩雑になるため見送った。レコード数は `describeRepo` に含まれず、数えるにはコレクションごとに `listRecords` を全ページ取得する必要があるため表示しない
 - コレクションはプロフィール表示時に取得済みの `describeRepo` の結果（`profile.__repo.collections`）を使う。追加のリクエストはない
 
 ## 経緯
 
 - 以前は特定のサービス（Smoke Signal / Linkat / Frontpage / SkyBeMoreBlue / WhiteWind）ごとにレコードを取得して内容を表示していた。エコシステムが拡大する一方で掲載サービスが廃れ、保守もできなくなったため、サービスに依存しない今の形に置き換えた
+- 以前の名前は「Atmosphere」で、既定は開いた状態だった。NSID のドメインはサービス名とは限らず、中身はコレクションの一覧なので改名した（#138）。開閉の設定（旧 `atmosphereDisplay`）は引き継いでいない。影響が軽微で、引き継ぐ処理を保守するほうが重いため
 
 ## 注意点
 

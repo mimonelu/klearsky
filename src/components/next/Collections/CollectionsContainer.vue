@@ -15,7 +15,7 @@ const { onClickExternalLink } = useSafeExternalUrl()
 const state = reactive<{
   display: boolean
 }>({
-  display: true,
+  display: false,
 })
 
 // `getProfiles` の 1 回あたりの最大件数
@@ -33,7 +33,7 @@ const DOMAIN_SEGMENT_REGEX = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/
 // TLD（数字のみは不可）
 const TLD_REGEX = /^[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/
 
-type TTAtmosphereDomain = {
+type TTCollectionsDomain = {
   // NSID の上位 2 区切りを逆順にしたドメイン名
   domain: string
 
@@ -43,7 +43,7 @@ type TTAtmosphereDomain = {
 
 // リポジトリのコレクション（NSID）をドメインごとにまとめた一覧
 // NOTICE: NSID はアカウントが自由に作れるため、形式に合わないものは除外する
-const domains = computed((): Array<TTAtmosphereDomain> => {
+const domains = computed((): Array<TTCollectionsDomain> => {
   const collections = mainState.currentProfile?.__repo?.collections
   if (!Array.isArray(collections)) {
     return []
@@ -140,14 +140,14 @@ const accountsForLink = computed((): Map<string, TTUser> => {
 watch([() => state.display, domains], fetchAccounts)
 
 onMounted(() => {
-  state.display = mainState.currentSetting?.atmosphereDisplay ?? true
+  state.display = mainState.currentSetting?.collectionsDisplay ?? false
   fetchAccounts()
 })
 
 function toggle () {
   state.display = !state.display
   if (mainState.currentSetting != null) {
-    mainState.currentSetting.atmosphereDisplay = state.display
+    mainState.currentSetting.collectionsDisplay = state.display
     mainState.saveSettings()
   }
 }
@@ -156,21 +156,21 @@ function toggle () {
 <template>
   <div
     v-if="domains.length > 0"
-    class="atmosphere-container"
+    class="collections-container"
   >
     <button
       type="button"
-      class="button--plain atmosphere-container__button"
+      class="button--plain collections-container__button"
       @click.prevent="toggle"
     >
       <SVGIcon name="at" />
-      <span translate="no">{{ $t("atmosphere") }}</span>
-      <span class="atmosphere-container__count">{{ domains.length }}</span>
+      <span translate="no">{{ $t("collections") }}</span>
+      <span class="collections-container__count">{{ domains.length }}</span>
       <SVGIcon :name="state.display ? 'cursorUp' : 'cursorDown'" />
     </button>
     <div
       v-if="state.display"
-      class="atmosphere-container__content"
+      class="collections-container__content"
     >
       <template
         v-for="item of domains"
@@ -179,7 +179,7 @@ function toggle () {
         <!-- アカウントがあればプロフィールへのリンク -->
         <RouterLink
           v-if="accountsForLink.has(item.domain)"
-          class="atmosphere-container__item"
+          class="collections-container__item"
           :to="{ name: 'profile-feeds', query: { account: accountsForLink.get(item.domain)?.did } }"
           :title="accountsForLink.get(item.domain)?.displayName || item.domain"
           translate="no"
@@ -188,14 +188,14 @@ function toggle () {
             :image="accountsForLink.get(item.domain)?.avatar"
             :isLabeler="accountsForLink.get(item.domain)?.associated?.labeler"
           />
-          <span class="atmosphere-container__domain">{{ item.domain }}</span>
-          <span class="atmosphere-container__collections-count">{{ item.collectionsCount }}</span>
+          <span class="collections-container__domain">{{ item.domain }}</span>
+          <span class="collections-container__collections-count">{{ item.collectionsCount }}</span>
         </RouterLink>
 
         <!-- アカウントがなければドメインへのリンク -->
         <a
           v-else
-          class="atmosphere-container__item atmosphere-container__item--domain"
+          class="collections-container__item collections-container__item--domain"
           :href="Util.safeExternalUrl(`https://${item.domain}`)"
           rel="noreferrer"
           target="_blank"
@@ -204,8 +204,8 @@ function toggle () {
           @click="onClickExternalLink($event, `https://${item.domain}`)"
         >
           <SVGIcon name="point" />
-          <span class="atmosphere-container__domain">{{ item.domain }}</span>
-          <span class="atmosphere-container__collections-count">{{ item.collectionsCount }}</span>
+          <span class="collections-container__domain">{{ item.domain }}</span>
+          <span class="collections-container__collections-count">{{ item.collectionsCount }}</span>
         </a>
       </template>
     </div>
@@ -213,7 +213,7 @@ function toggle () {
 </template>
 
 <style lang="scss" scoped>
-.atmosphere-container {
+.collections-container {
   background-color: rgb(var(--fg-color), 0.0625);
   border-radius: var(--border-radius-middle);
   display: flex;
