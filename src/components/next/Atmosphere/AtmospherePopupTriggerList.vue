@@ -7,14 +7,20 @@ const $t = inject("$t") as Function
 
 const mainState = inject("state") as MainState
 
-// プロフィールのアカウントが持つ種類
+// すべての種類と、プロフィールのアカウントがその種類を持つかどうか
+// NOTICE: 見た目を揃えるため、持たない種類も押せない状態で表示する
 // NOTICE: コレクションはプロフィール表示時に取得済みの `describeRepo` の結果を使うため、追加の通信はない
 const items = computed(() => {
   const collections = mainState.currentProfile?.__repo?.collections
-  if (!Array.isArray(collections)) {
-    return []
-  }
-  return ATMOSPHERE_TYPES.filter((item) => collections.includes(item.collection))
+  return ATMOSPHERE_TYPES.map((item) => ({
+    ...item,
+    available: Array.isArray(collections) && collections.includes(item.collection),
+  }))
+})
+
+// いずれかの種類を持つ場合だけ表示する
+const display = computed((): boolean => {
+  return items.value.some((item) => item.available)
 })
 
 function openAtmospherePopup (type: TTAtmosphereType) {
@@ -28,7 +34,7 @@ function openAtmospherePopup (type: TTAtmosphereType) {
 
 <template>
   <div
-    v-if="items.length > 0"
+    v-if="display"
     class="atmosphere-popup-trigger-list"
   >
     <div
@@ -44,6 +50,7 @@ function openAtmospherePopup (type: TTAtmosphereType) {
         :key="item.type"
         type="button"
         class="button--plain atmosphere-popup-trigger-list__button"
+        :disabled="!item.available"
         @click.stop="openAtmospherePopup(item.type)"
       >
         <SVGIcon :name="item.icon" />
@@ -91,7 +98,7 @@ function openAtmospherePopup (type: TTAtmosphereType) {
 
   &__button {
     --fg-color: var(--accent-color);
-    background-color: rgb(var(--fg-color), 0.0625);
+    background-color: rgb(var(--fg-color), 0.125);
     border-radius: 0;
     flex-grow: 1;
     min-width: 0;
