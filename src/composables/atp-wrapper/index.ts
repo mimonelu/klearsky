@@ -45,6 +45,7 @@ import fetchActorStatus from "@/composables/atp-wrapper/fetch/fetch-actor-status
 import fetchActorLists from "@/composables/atp-wrapper/fetch/fetch-actor-lists"
 import fetchActorStarterPacks from "@/composables/atp-wrapper/fetch/fetch-actor-starter-packs"
 import fetchActorsTypeahead from "@/composables/atp-wrapper/fetch/fetch-actors-typeahead"
+import fetchAtmosphereRecordViews from "@/composables/atp-wrapper/fetch/fetch-atmosphere-record-views"
 import fetchAuthorFeedGenerators from "@/composables/atp-wrapper/fetch/fetch-author-feed-generators"
 import fetchAuthorFeed from "@/composables/atp-wrapper/fetch/fetch-author-feed"
 import fetchAuthorLikes from "@/composables/atp-wrapper/fetch/fetch-author-likes"
@@ -279,6 +280,7 @@ class AtpWrapper implements TIAtpWrapper {
   fetchActorLists = fetchActorLists
   fetchActorStarterPacks = fetchActorStarterPacks
   fetchActorsTypeahead = fetchActorsTypeahead
+  fetchAtmosphereRecordViews = fetchAtmosphereRecordViews
   fetchAuthorFeedGenerators = fetchAuthorFeedGenerators
   fetchAuthorFeed = fetchAuthorFeed
   fetchAuthorLikes = fetchAuthorLikes

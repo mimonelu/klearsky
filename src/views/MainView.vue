@@ -6,6 +6,7 @@ import ActivitySubscriptionListPopup from "@/components/next/ActivitySubscriptio
 import ActivitySubscriptionPermissionPopup from "@/components/next/ActivitySubscription/ActivitySubscriptionPermissionPopup.vue"
 import ActorStatusEditPopup from "@/components/next/ActorStatus/ActorStatusEditPopup.vue"
 import AdvancedSearchPopup from "@/components/popups/AdvancedSearchPopup.vue"
+import AtmospherePopup from "@/components/next/Atmosphere/AtmospherePopup.vue"
 import BlockingUsersPopup from "@/components/next/UserBlock/BlockingUsersPopup.vue"
 import ChatConvoPopover from "@/components/next/Chat/ChatConvoPopover.vue"
 import ChatConvoPopup from "@/components/next/Chat/ChatConvoPopup.vue"
@@ -478,6 +479,16 @@ const {
           v-if="state.labelerSettingsPopupProps.display"
           v-bind="state.labelerSettingsPopupProps"
           @close="state.closeLabelerSettingsPopup"
+        />
+      </Transition>
+
+      <!-- Atmosphere ポップアップ -->
+      <Transition>
+        <AtmospherePopup
+          v-if="state.atmospherePopupProps.display"
+          :did="state.atmospherePopupProps.did"
+          :type="state.atmospherePopupProps.type"
+          @close="state.closeAtmospherePopup"
         />
       </Transition>
 

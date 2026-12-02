@@ -70,6 +70,7 @@ Klearsky は AT Protocol（Bluesky）向けの Web クライアント（Vue 3 + 
 - [features/feed-merge.md](dev-docs/features/feed-merge.md) — フィードのマージ（`mergeFeeds`）の欠落判定、既存項目の更新、残る制限。フィードの取得やマージの処理を追加・変更する時に読む
 - [features/repost-mute.md](dev-docs/features/repost-mute.md) — リポストミュート・引用リポストミュートの保存先と判定、公式の範囲指定ミュートを使わない理由
 - [features/collections.md](dev-docs/features/collections.md) — プロフィールの Collections 欄（リポジトリのコレクションを NSID のドメインごとに列挙）、既定で閉じる理由、リンク先とアイコンにアカウントを使う理由
+- [features/atmosphere.md](dev-docs/features/atmosphere.md) — プロフィールの Atmosphere（記事・ギャラリー・配信のポップアップ）、`unspecced` の表示用データの取得、並び順、対象の種類と発行元を出さない理由。Atmosphere の表示を変更する時に読む
 - [features/memory.md](dev-docs/features/memory.md) — メモリ使用量の計測手順と結果の読み方、リアクティブの依存の内訳、動画の再生器のコスト。メモリ削減の効果を確かめる時と、動画の再生処理を変更する時に読む
 - [features/video-upload.md](dev-docs/features/video-upload.md) — 動画のアップロード（`createVideo`）のトークン、本文の読み方、失敗の理由の表示、処理済みの動画（409）。動画の投稿処理を変更する時に読む
 - [features/font.md](dev-docs/features/font.md) — 全体のフォントの指定順序、日本語表示時だけの和文フォント、欧文に Inter を使わない理由。フォントの指定を変更する時に読む

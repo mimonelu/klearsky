@@ -98,6 +98,8 @@ interface TIAtpWrapper {
     (currentStarterPacks: Array<TIStarterPack>, actor: string, limit?: number, cursor?: string): Promise<Error | undefined | string>
   fetchActorsTypeahead
     (q?: string, limit?: number): Promise<Error | Array<TTUser>>
+  fetchAtmosphereRecordViews
+    (uris: Array<string>): Promise<Error | Array<TTAtmosphereRecordView>>
   fetchAuthorFeedGenerators
     (generators: Array<TTFeedGenerator>, author: string, limit?: number, cursor?: string): Promise<Error | undefined | string>
   fetchAuthorFeed
