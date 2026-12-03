@@ -1058,9 +1058,7 @@ export default () => ({
   "atmosphereArticles": "Articles",
   "atmosphereGalleries": "Galeries",
   "atmosphereLivestreams": "Directs",
-  "atmosphereUpdatedAt": "Mis à jour",
-  "atmosphereStartedAt": "Début",
-  "atmosphereEndedAt": "Fin",
+  "atmosphereLivestreamEnded": "Terminé",
 
   // ============================================================================
   // FEED MIGRATION

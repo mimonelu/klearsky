@@ -155,11 +155,15 @@ function canDisplay (view: TTAtmosphereView): boolean {
   .popup {
     flex-grow: 1;
   }
+
+  .popup-body {
+    padding: 0.75rem;
+  }
 }
 
 .atmosphere-popup__list {
   display: flex;
   flex-direction: column;
-  grid-gap: 0.5rem;
+  grid-gap: 0.75rem;
 }
 </style>

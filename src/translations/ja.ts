@@ -1058,9 +1058,7 @@ export default () => ({
   "atmosphereArticles": "記事",
   "atmosphereGalleries": "ギャラリー",
   "atmosphereLivestreams": "配信",
-  "atmosphereUpdatedAt": "更新",
-  "atmosphereStartedAt": "開始",
-  "atmosphereEndedAt": "終了",
+  "atmosphereLivestreamEnded": "配信終了",
 
   // ============================================================================
   // FEED MIGRATION

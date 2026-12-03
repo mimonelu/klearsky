@@ -1058,9 +1058,7 @@ export default () => ({
   "atmosphereArticles": "글",
   "atmosphereGalleries": "갤러리",
   "atmosphereLivestreams": "라이브",
-  "atmosphereUpdatedAt": "수정",
-  "atmosphereStartedAt": "시작",
-  "atmosphereEndedAt": "종료",
+  "atmosphereLivestreamEnded": "종료됨",
 
   // ============================================================================
   // FEED MIGRATION
