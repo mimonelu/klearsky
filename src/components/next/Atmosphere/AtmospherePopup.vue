@@ -32,6 +32,11 @@ const state = reactive<{
   completed: false,
 })
 
+// 出したか判定済みの表示用データの `uri`
+// NOTICE: 同じ記事のレコードが別のレコードキーで複数あることがあるため、`uri` が同じものは最初の 1 件だけで判定する
+// ラベルで出さなかったものも含める。重複したもう一方のレコードにはラベルが付いておらず、出てしまうことがあるため
+const seenUris = new Set<string>()
+
 const typeItem = computed(() => {
   return ATMOSPHERE_TYPES.find((item) => item.type === props.type)
 })
@@ -70,9 +75,13 @@ async function fetchContinuousResults () {
       mainState.openErrorPopup(recordViews, "AtmospherePopup/fetchContinuousResults")
       return
     }
-    for (const recordView of recordViews) {
-      if (canDisplay(recordView.view)) {
-        state.views.push(recordView.view)
+    for (const { view } of recordViews) {
+      if (!isValidView(view) || seenUris.has(view.uri)) {
+        continue
+      }
+      seenUris.add(view.uri)
+      if (canDisplay(view)) {
+        state.views.push(view)
       }
     }
   }
@@ -81,13 +90,15 @@ async function fetchContinuousResults () {
   state.processing = false
 }
 
-// 表示できる表示用データか
+// 有効な表示用データか
 // NOTICE: AppView が表示用のデータを返さないもの（削除・停止されたアカウント、ブロック関係、テイクダウンなど）は空の結果になる
+function isValidView (view?: TTAtmosphereView): view is TTAtmosphereView {
+  return view != null && typeof view.uri === "string" && typeof view.title === "string"
+}
+
+// 表示できる表示用データか
 // NOTICE: ラベル設定で非表示またはぼかし対象のものは出さない。ぼかして表示する仕組みはカードのデザインと合わせて検討する
-function canDisplay (view?: TTAtmosphereView): view is TTAtmosphereView {
-  if (view == null || typeof view.uri !== "string" || typeof view.title !== "string") {
-    return false
-  }
+function canDisplay (view: TTAtmosphereView): boolean {
   const labels = mainState.myLabeler!.getSpecificLabels(
     (view.labels ?? []) as Array<TTLabel>,
     ["hide", "warn"],
