@@ -50,7 +50,8 @@ const labelerLabels = computed((): Array<undefined | TILabelSetting> => {
       return mainState.myLabeler!.labelMap[`${label.src}-${label.val}`]
     })
 
-    // ラベラーラベルは「バッジを表示」以外の設定では表示しない
+    // ラベラーラベルは「バッジを表示」「警告」「非表示」の設定で表示する
+    // NOTICE: 「警告」も出すのは、ぼかしの理由とラベラー設定への入り口がタグしかない所（Atmosphere のカードなど）があるため
     .filter((labelSetting) => {
       if (labelSetting == null) {
         return false
@@ -63,10 +64,11 @@ const labelerLabels = computed((): Array<undefined | TILabelSetting> => {
           labelSetting.isBadge &&
           (
             visibility === "inform" ||
-            visibility === "show" ||
-            visibility === "warn"
+            visibility === "show"
           )
-        ) || visibility === "hide"
+        ) ||
+        visibility === "warn" ||
+        visibility === "hide"
       ) {
         return true
       }
