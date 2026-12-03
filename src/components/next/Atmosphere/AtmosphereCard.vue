@@ -13,12 +13,13 @@ const props = defineProps<{
 
 const $t = inject("$t") as Function
 
+const mainState = inject("state") as MainState
+
 // 件名と説明文の最大文字数。リンクカードの OGP と同じ値
 // NOTICE: レキシコンに上限がないため、極端に長いものの描画の負担を防ぐ
 const MAX_TITLE_LENGTH = 300
 const MAX_DESCRIPTION_LENGTH = 1000
 
-// ギャラリーの画像の最大枚数
 const MAX_GALLERY_IMAGES = 3
 
 const { onClickExternalLink } = useSafeExternalUrl()
@@ -61,13 +62,23 @@ const labels = computed((): undefined | Array<TTLabel> => {
   return props.view.labels as undefined | Array<TTLabel>
 })
 
+// ラベル設定で非表示または警告になるラベルがあれば、画像だけぼかす
+// NOTICE: カードを取り除くと存在に気付けないため。ぼかしはカードでは解除せず、ラベルタグから開くラベラー設定で外す
+const blurImages = computed((): boolean => {
+  return mainState.myLabeler!.getSpecificLabels(
+    labels.value ?? [],
+    ["hide", "warn"],
+    ["none", "content", "media"]
+  ).length > 0
+})
+
 const livestream = computed(() => {
   return props.view.$type === "app.bsky.embed.external#viewLivestream"
     ? props.view
     : undefined
 })
 
-// URL をドメインの前・ドメイン・ドメインの後に分ける。ドメインだけ目立たせるため
+// ドメインだけ目立たせるため、URL をドメインの前後で分ける
 // NOTICE: 実際に開く URL と同じ解釈にするため、元の文字列ではなく `URL` で正規化した URL を分ける
 // 元の文字列を正規表現で分けると、`\` や `@` を含む URL でブラウザが開くホストと異なる部分を目立たせてしまう
 function splitUrl (uri?: string): undefined | { before: string, host: string, after: string } {
@@ -82,7 +93,6 @@ function splitUrl (uri?: string): undefined | { before: string, host: string, af
   const before = `${url.protocol}//${userInfo}`
   const after = `${url.port !== "" ? `:${url.port}` : ""}${url.pathname}${url.search}${url.hash}`
 
-  // 組み立て直した結果が正規化した URL と一致しなければ分けない
   if (`${before}${url.hostname}${after}` !== url.href) {
     return
   }
@@ -91,7 +101,6 @@ function splitUrl (uri?: string): undefined | { before: string, host: string, af
 
 const urlParts = computed(() => splitUrl(props.view.uri))
 
-// 記事の発行元
 const publisher = computed(() => {
   return props.view.$type === "app.bsky.embed.external#viewArticle"
     ? props.view.publisher
@@ -121,18 +130,22 @@ function formatDate (value?: string): string {
     <!-- コンテンツ -->
     <a
       class="atmosphere-card__content"
+      :data-blur-images="blurImages"
       :href="Util.safeExternalUrl(view.uri)"
       rel="noreferrer"
       target="_blank"
       @click="onClickExternalLink($event, view.uri)"
     >
       <!-- 画像 -->
-      <LazyImage
+      <div
         v-if="image"
         class="atmosphere-card__image"
-        :src="image"
-        alt=""
-      />
+      >
+        <LazyImage
+          :src="image"
+          alt=""
+        />
+      </div>
 
       <!-- ギャラリーの画像 -->
       <div
@@ -169,7 +182,7 @@ function formatDate (value?: string): string {
 
         <!-- 数・日時 -->
         <ul class="atmosphere-card__meta">
-          <!-- いいね数。記事は推薦の数、ギャラリーはお気に入りの数 -->
+          <!-- いいね数 -->
           <li
             v-if="likeCount != null"
             class="atmosphere-card__meta__like-count"
@@ -178,13 +191,13 @@ function formatDate (value?: string): string {
             <span>{{ likeCount.toLocaleString() }}</span>
           </li>
 
-          <!-- 配信は開始日時と終了日時。作成・更新日時は出さない -->
+          <!-- 配信の日時 -->
           <li v-if="livestream && (formatDate(livestream.startedAt) || formatDate(livestream.endedAt))">
             <SVGIcon name="clock" />
             <span>{{ formatDate(livestream.startedAt) }} - {{ formatDate(livestream.endedAt) }}</span>
           </li>
 
-          <!-- 配信以外は更新日時、なければ作成日時 -->
+          <!-- 配信以外の日時 -->
           <li v-if="!livestream && (formatDate(view.updatedAt) || formatDate(view.createdAt))">
             <SVGIcon name="clock" />
             <span>{{ formatDate(view.updatedAt) || formatDate(view.createdAt) }}</span>
@@ -262,28 +275,32 @@ function formatDate (value?: string): string {
 
 <style lang="scss" scoped>
 .atmosphere-card {
+  background-color: rgb(var(--fg-color), 0.125);
   border: 1px solid rgb(var(--fg-color), 0.25);
   border-radius: var(--border-radius-large);
   display: flex;
   flex-direction: column;
   overflow: hidden;
 
-  // コンテンツと発行元は別のリンクにし、それぞれでホバーする
   &__content,
   &__publisher {
-    --alpha: 0.75;
     &:focus,
     &:hover {
-      --alpha: 1.0;
+      background-color: rgb(var(--fg-color), 0.125);
     }
   }
 
   &__content {
     display: flex;
     flex-direction: column;
+    &[data-blur-images="true"] {
+      .atmosphere-card__image > .lazy-image,
+      .atmosphere-card__images > .lazy-image {
+        filter: blur(2rem);
+      }
+    }
   }
 
-  // 件名の行頭に置くため、インラインにする
   &__live {
     background-color: rgb(var(--notice-color));
     border-radius: var(--border-radius-small);
@@ -300,12 +317,7 @@ function formatDate (value?: string): string {
     }
   }
 
-  &__image {
-    object-fit: cover;
-    width: 100%;
-    height: 32vmin;
-  }
-
+  &__image,
   &__images {
     display: grid;
     grid-auto-columns: 1fr;
@@ -321,6 +333,8 @@ function formatDate (value?: string): string {
   }
 
   &__body {
+    display: flex;
+    flex-direction: column;
     padding: 0.75em;
   }
 
@@ -334,14 +348,14 @@ function formatDate (value?: string): string {
 
   &__description {
     @include line-clamp(5);
-    color: rgb(var(--fg-color), calc(var(--alpha) * 0.75));
+    color: rgb(var(--fg-color), 0.75);
     font-size: 0.875em;
     line-height: var(--line-height-middle);
     overflow-wrap: anywhere;
   }
 
   &__meta {
-    color: rgb(var(--fg-color), calc(var(--alpha) * 0.5));
+    color: rgb(var(--fg-color), 0.5);
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -350,7 +364,7 @@ function formatDate (value?: string): string {
     & > li {
       display: flex;
       align-items: center;
-      grid-gap: 0.375em;
+      grid-gap: 0.25em;
       font-size: 0.875em;
 
       & > span {
@@ -362,13 +376,19 @@ function formatDate (value?: string): string {
     }
 
     .svg-icon {
-      fill: rgb(var(--fg-color), calc(var(--alpha) * 0.5));
+      fill: rgb(var(--fg-color), 0.5);
+      font-size: 0.75em;
     }
   }
 
-  &__url {
-    color: rgb(var(--fg-color), calc(var(--alpha) * 0.375));
+  .label-tags {
     font-size: 0.75em;
+  }
+
+  &__url {
+    color: rgb(var(--fg-color), 0.375);
+    font-size: 0.75em;
+    line-height: var(--line-height-middle);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -424,7 +444,7 @@ function formatDate (value?: string): string {
 
     &__description {
       grid-area: description;
-      color: rgb(var(--fg-color), calc(var(--alpha) * 0.75));
+      color: rgb(var(--fg-color), 0.75);
       display: flex;
       align-items: center;
       grid-gap: 0.5em;
@@ -439,7 +459,11 @@ function formatDate (value?: string): string {
       grid-gap: 0.25em;
 
       & > .svg-icon {
-        fill: rgb(var(--fg-color), calc(var(--alpha) * 0.75));
+        fill: rgb(var(--fg-color), 0.75);
+      }
+
+      & > span {
+        font-weight: bold;
       }
     }
   }

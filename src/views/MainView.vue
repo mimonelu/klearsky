@@ -464,6 +464,16 @@ const {
         />
       </Transition>
 
+      <!-- Atmosphere ポップアップ -->
+      <Transition>
+        <AtmospherePopup
+          v-if="state.atmospherePopupProps.display"
+          :did="state.atmospherePopupProps.did"
+          :type="state.atmospherePopupProps.type"
+          @close="state.closeAtmospherePopup"
+        />
+      </Transition>
+
       <!-- ラベラー一覧ポップアップ -->
       <Transition>
         <LabelerListPopup
@@ -479,16 +489,6 @@ const {
           v-if="state.labelerSettingsPopupProps.display"
           v-bind="state.labelerSettingsPopupProps"
           @close="state.closeLabelerSettingsPopup"
-        />
-      </Transition>
-
-      <!-- Atmosphere ポップアップ -->
-      <Transition>
-        <AtmospherePopup
-          v-if="state.atmospherePopupProps.display"
-          :did="state.atmospherePopupProps.did"
-          :type="state.atmospherePopupProps.type"
-          @close="state.closeAtmospherePopup"
         />
       </Transition>
 
