@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, inject, onBeforeMount, reactive } from "vue"
+import { computed, inject, onBeforeMount, onBeforeUnmount, reactive } from "vue"
 import AtmosphereCard from "@/components/next/Atmosphere/AtmosphereCard.vue"
 import LoadButton from "@/components/buttons/LoadButton.vue"
 import NoContent from "@/components/labels/NoContent.vue"
@@ -19,6 +19,9 @@ const mainState = inject("state") as MainState
 
 // 1 回に取得する件数。`getAtmosphereRecordViews` の 1 回あたりの上限に合わせる
 const LIMIT = 25
+
+// 1 回の読み込みで続けて取得する最大回数
+const MAX_FETCH_COUNT = 3
 
 const state = reactive<{
   processing: boolean
@@ -40,7 +43,14 @@ const typeItem = computed(() => {
   return ATMOSPHERE_TYPES.find((item) => item.type === props.type)
 })
 
+// 閉じた後に続きの取得やエラーポップアップを出さないためのフラグ
+let unmounted = false
+
 onBeforeMount(fetchContinuousResults)
+
+onBeforeUnmount(() => {
+  unmounted = true
+})
 
 function close () {
   emit("close")
@@ -59,19 +69,38 @@ async function fetchContinuousResults () {
     return
   }
   state.processing = true
+
+  // NOTICE: 表示できるものがないページ（AppView が表示用のデータを返さないレコードばかり）で止めると、
+  // 空の一覧に続きを読み込むボタンだけが出て奇妙に見えるため、表示できるものが増えるまで続けて取得する
+  for (let count = 0; count < MAX_FETCH_COUNT && !state.completed && !unmounted; count ++) {
+    const addedCount = await fetchPage(did, collection)
+    if (addedCount == null || addedCount > 0) {
+      break
+    }
+  }
+  state.processing = false
+}
+
+// 1 ページ分を取得し、出した表示用のデータの件数を返す。エラー時と閉じた後は `undefined` を返す
+async function fetchPage (did: string, collection: string): Promise<undefined | number> {
   const records = await mainState.atp.fetchRecords(did, collection, LIMIT, state.cursor)
-  if (records instanceof Error) {
-    state.processing = false
-    mainState.openErrorPopup(records, "AtmospherePopup/fetchContinuousResults")
+  if (unmounted) {
     return
   }
+  if (records instanceof Error) {
+    mainState.openErrorPopup(records, "AtmospherePopup/fetchPage")
+    return
+  }
+  let addedCount = 0
   if (records.records.length > 0) {
     const recordViews = await mainState.atp.fetchAtmosphereRecordViews(
       records.records.map((record) => record.uri)
     )
+    if (unmounted) {
+      return
+    }
     if (recordViews instanceof Error) {
-      state.processing = false
-      mainState.openErrorPopup(recordViews, "AtmospherePopup/fetchContinuousResults")
+      mainState.openErrorPopup(recordViews, "AtmospherePopup/fetchPage")
       return
     }
     for (const { view } of recordViews) {
@@ -80,11 +109,12 @@ async function fetchContinuousResults () {
       }
       seenUris.add(view.uri)
       state.views.push(view)
+      addedCount ++
     }
   }
   state.cursor = records.cursor
   state.completed = records.cursor == null || records.records.length < LIMIT
-  state.processing = false
+  return addedCount
 }
 
 // NOTICE: AppView が表示用のデータを返さないもの（削除・停止されたアカウント、ブロック関係、テイクダウンなど）は空の結果になる

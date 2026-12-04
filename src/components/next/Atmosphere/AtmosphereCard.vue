@@ -339,7 +339,7 @@ function formatDate (value?: string): string {
   }
 
   &__title {
-    @include line-clamp(5);
+    @include line-clamp(3);
     color: rgb(var(--fg-color));
     font-weight: bold;
     line-height: var(--line-height-middle);
@@ -347,7 +347,7 @@ function formatDate (value?: string): string {
   }
 
   &__description {
-    @include line-clamp(5);
+    @include line-clamp(3);
     color: rgb(var(--fg-color), 0.75);
     font-size: 0.875em;
     line-height: var(--line-height-middle);
@@ -437,19 +437,9 @@ function formatDate (value?: string): string {
 
     &__title {
       grid-area: title;
-      color: rgb(var(--fg-color));
+      color: rgb(var(--fg-color), 0.75);
       font-size: 0.875em;
       font-weight: bold;
-    }
-
-    &__description {
-      grid-area: description;
-      color: rgb(var(--fg-color), 0.75);
-      display: flex;
-      align-items: center;
-      grid-gap: 0.5em;
-      font-size: 0.75em;
-      min-width: 0;
     }
 
     &__subscription-count {
@@ -459,12 +449,22 @@ function formatDate (value?: string): string {
       grid-gap: 0.25em;
 
       & > .svg-icon {
-        fill: rgb(var(--fg-color), 0.75);
+        fill: rgb(var(--fg-color), 0.5);
       }
 
       & > span {
         font-weight: bold;
       }
+    }
+
+    &__description {
+      grid-area: description;
+      color: rgb(var(--fg-color), 0.5);
+      display: flex;
+      align-items: center;
+      grid-gap: 0.5em;
+      font-size: 0.75em;
+      min-width: 0;
     }
   }
 }
