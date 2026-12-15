@@ -276,6 +276,7 @@ function callback (type: "deletePost" | "updatePost" | "createCustomBookmark" | 
         :did="post.author.did"
         :displayName="post.author.displayName"
         :handle="post.author.handle"
+        :noUnauthenticated="post.author.labels?.some(l => l.val === '!no-unauthenticated')"
         :text="post.record?.text"
         @close="emit('close')"
       />
