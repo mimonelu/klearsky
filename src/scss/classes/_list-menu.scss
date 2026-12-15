@@ -134,6 +134,13 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    & .subtitle {
+      display: block;
+      font-size: 0.875em;
+      font-weight: normal;
+      padding-bottom: 4px;
+    }
   }
 
   & > hr {

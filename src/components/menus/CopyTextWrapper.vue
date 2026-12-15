@@ -15,6 +15,7 @@ const props = defineProps<{
   handle?: string
   text?: string
   container?: HTMLElement
+  noUnauthenticated?: boolean
 }>()
 
 const state = reactive<{
@@ -98,6 +99,7 @@ function close () {
         <MenuTickerCopyText
           v-if="place != null"
           label="copyOfficialUrl"
+          :subtitle="noUnauthenticated && 'officialUrlRequiresLogin'"
           :text="officialUrl"
           @close="emit('close')"
         />
