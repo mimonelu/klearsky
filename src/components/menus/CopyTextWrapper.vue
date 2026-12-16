@@ -99,7 +99,7 @@ function close () {
         <MenuTickerCopyText
           v-if="place != null"
           label="copyOfficialUrl"
-          :subtitle="noUnauthenticated && 'officialUrlRequiresLogin'"
+          :subtitle="noUnauthenticated ? 'officialUrlRequiresLogin' : undefined"
           :text="officialUrl"
           @close="emit('close')"
         />

@@ -6,7 +6,7 @@ const emit = defineEmits<{(event: string): void}>()
 
 const props = defineProps<{
   label: string;
-  subtitle?: string | false;
+  subtitle?: string;
   text?: string;
 }>()
 
@@ -20,9 +20,12 @@ async function copy () {
 <template>
   <button @click.prevent.stop="copy">
     <SVGIcon name="clipboard" />
-      <span>
-        <span>{{ $t(label) }}</span>
-        <span class="subtitle" v-if="subtitle">{{ $t(subtitle) }}</span>
-      </span>
+    <span>
+      <span>{{ $t(label) }}</span>
+      <span
+        v-if="subtitle"
+        class="subtitle"
+      >{{ $t(subtitle) }}</span>
+    </span>
   </button>
 </template>

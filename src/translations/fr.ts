@@ -155,6 +155,7 @@ export default () => ({
   // ============================================================================
   "copyHandle": "Copier le pseudonyme",
   "copyOfficialUrl": "Copier l'URL officielle",
+  "officialUrlRequiresLogin": "Connexion requise pour voir",
   "copyAtUri": "Copier l'URI",
   "copyDid": "Copier le DID",
   "copyDisplayName": "Copier le nom d'affichage",

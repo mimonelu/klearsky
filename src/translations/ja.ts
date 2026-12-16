@@ -155,6 +155,7 @@ export default () => ({
   // ============================================================================
   "copyHandle": "ハンドルをコピー",
   "copyOfficialUrl": "公式URLをコピー",
+  "officialUrlRequiresLogin": "閲覧にはログインが必要",
   "copyAtUri": "AT URIをコピー",
   "copyDid": "DIDをコピー",
   "copyDisplayName": "表示名をコピー",

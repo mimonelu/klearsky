@@ -57,6 +57,11 @@ const state = reactive<{
   }),
 })
 
+// ログインしないと閲覧できないユーザーか
+const hasNoUnauthenticated = computed((): boolean => {
+  return mainState.hasLabel("!no-unauthenticated", props.post?.author.labels)
+})
+
 // 引用先
 const embedQuote = computed(() => Util.resolveEmbed(props.post?.embed).quote)
 
@@ -276,7 +281,7 @@ function callback (type: "deletePost" | "updatePost" | "createCustomBookmark" | 
         :did="post.author.did"
         :displayName="post.author.displayName"
         :handle="post.author.handle"
-        :noUnauthenticated="post.author.labels?.some(l => l.val === '!no-unauthenticated')"
+        :noUnauthenticated="hasNoUnauthenticated"
         :text="post.record?.text"
         @close="emit('close')"
       />

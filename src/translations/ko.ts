@@ -155,6 +155,7 @@ export default () => ({
   // ============================================================================
   "copyHandle": "핸들 복사",
   "copyOfficialUrl": "공식 URL 복사",
+  "officialUrlRequiresLogin": "로그인해야 볼 수 있음",
   "copyAtUri": "AT URI 복사",
   "copyDid": "DID 복사",
   "copyDisplayName": "표시 이름 복사",

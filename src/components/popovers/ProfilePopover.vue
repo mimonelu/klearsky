@@ -38,6 +38,11 @@ const state = reactive<{
   }),
 })
 
+// ログインしないと閲覧できないユーザーか
+const hasNoUnauthenticated = computed((): boolean => {
+  return mainState.hasLabel("!no-unauthenticated", props.user?.labels)
+})
+
 const popover = ref(null)
 
 onMounted(open)
@@ -137,6 +142,7 @@ function close () {
         :did="user.did"
         :displayName="user.displayName"
         :handle="user.handle"
+        :noUnauthenticated="hasNoUnauthenticated"
         :text="user.description"
         @close="emit('close')"
       />

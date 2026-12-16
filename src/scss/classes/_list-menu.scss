@@ -136,10 +136,12 @@
     }
 
     & .subtitle {
+      color: rgb(var(--notice-color));
       display: block;
       font-size: 0.875em;
       font-weight: normal;
-      padding-bottom: 4px;
+      margin-top: 0.25rem;
+      padding-bottom: 0.25rem;
     }
   }
 
