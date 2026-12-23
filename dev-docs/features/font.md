@@ -25,11 +25,10 @@
 
 - 通常の文字に影響しないよう、`system-ui` より後ろに置く
 - 日本語以外の表示では、San Francisco にない一部の記号（「♪」など）が Helvetica Neue の字形になる
-- Mac の Chrome、iOS、Windows で正しく表示されることを確認済み。Mac の Safari と Firefox は未確認
 
 ## 日本語表示時の Safari
 
-Safari（iOS・iPadOS の全ブラウザを含む）では、`-apple-system` が和文も OS 任せのフォントで表示し、後ろの和文フォントが効かない。和文はヒラギノより小さく詰まって見える。Chrome では和文フォントが効く。Firefox は未確認。
+Safari（iOS・iPadOS の全ブラウザを含む）では、`-apple-system` が和文も OS 任せのフォントで表示し、後ろの和文フォントが効かない。和文はヒラギノより小さく詰まって見える。Chrome では和文フォントが効く。
 
 San Francisco は名前で指定できないため、Safari で San Francisco と指定どおりの和文フォントは両立できない。以下の候補から、英数字を San Francisco にできる `-apple-system` を選んだ。
 
@@ -53,7 +52,7 @@ San Francisco は名前で指定できないため、Safari で San Francisco �
 
 ## 採用しない案
 
-- **Windows で「✓⃝」（U+2713 と囲み丸 U+20DD）を重ねて表示する対応**: Mac では San Francisco が正しく重ねるが、Windows では丸が分かれる。Windows の Chromium 系で試した範囲（2026-12-23）では、きれいに重なるフォントがなかった。Segoe UI Symbol・Cambria Math・MS PGothic は丸がずれて隣の文字に重なり、今より読みにくい。Yu Gothic UI・Meiryo・Noto Sans Math は今と同じく分かれる。別の文字への置き換えは、投稿の原文と表示が食い違うため行わない
+- **Windows で「✓⃝」（✓ と囲み丸 U+20DD）を重ねて表示する対応**: Windows の標準フォントにも Noto のウェブフォントにも、きれいに重なるものが見つからない。丸がずれて隣の文字に重なり、かえって読みにくくなるものもある。別の文字への置き換えは、投稿の原文と表示が食い違うため行わない
 - **和文のウェブフォント（Noto Sans JP など）**: Mac と Windows の差はなくせるが、以前使っていた時にスマホでポストの描画が重くなったため外したと思われる
 - **`text-rendering: optimizeLegibility`**: 現在のブラウザは既定でカーニングが効き、スマホで描画が重くなることがある
 - **`font-synthesis-weight: none`**: タイ語のフォントは通常のウェイトしか読み込んでおらず、無効にするとタイ語が太字にならなくなる
