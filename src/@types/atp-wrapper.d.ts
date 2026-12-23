@@ -251,7 +251,7 @@ interface TIAtpWrapper {
   hasLogin
     (): boolean
   initOAuth
-    (targetDid?: string, onSessionExpired?: () => void): Promise<Error | TTSession | undefined>
+    (targetDid?: string, onSessionExpired?: () => void, onSessionRestored?: () => void): Promise<Error | TTSession | undefined>
   leaveChatConvo
     (convoId: string): Promise<Error | undefined>
   login

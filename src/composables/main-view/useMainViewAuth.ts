@@ -76,7 +76,7 @@ export function useMainViewAuth (options: Options) {
     const targetDid = state.mySession?.did
     let oauthSession: Error | TTSession | undefined
     try {
-      oauthSession = await state.atp.initOAuth(targetDid || undefined, onSessionExpired)
+      oauthSession = await state.atp.initOAuth(targetDid || undefined, onSessionExpired, onSessionRestored)
     } catch (error) {
       state.openErrorPopup(error as Error, "MainView/tryOAuthAutoLogin")
       return false
@@ -259,6 +259,13 @@ export function useMainViewAuth (options: Options) {
     state.openErrorPopup($t("refreshSessionError"), "MainView/onSessionExpired")
     state.loginFormInitialSession = state.mySession?.current
     state.loginPopupDisplay = true
+  }
+
+  // 他タブでの再ログインでセッションが復旧した場合は、再ログインの表示を閉じて操作を再開できるようにする
+  function onSessionRestored () {
+    state.closeErrorPopup()
+    state.loginFormInitialSession = undefined
+    state.loginPopupDisplay = false
   }
 
   function clearUpdateJwtInterval () {
