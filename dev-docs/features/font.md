@@ -10,7 +10,7 @@
 
 ## 指定の順序
 
-`IBM Plex Sans Thai` →（日本語表示時のみ）OS の欧文フォント → 和文フォント → `system-ui` → `sans-serif` → 絵文字フォント
+`IBM Plex Sans Thai` →（日本語表示時のみ）OS の欧文フォント → 和文フォント → `system-ui` → `Helvetica Neue` → `sans-serif` → 絵文字フォント
 
 - 日本語表示時は、和文フォントの前に OS の欧文フォント（`-apple-system`, `BlinkMacSystemFont`, `"Segoe UI"`）を置く。和文フォントは欧文の字形も持つため、前に置かないと英数字がヒラギノや BIZ UDPGothic の字形になる（Inter を外した直後にこの状態で本番に出た）
 - 和文フォントは `system-ui` より前に置く。後ろに置くと、Windows では Segoe UI にない和文が OS 任せのフォントになり、指定が効かない
@@ -18,6 +18,14 @@
 - `<html lang>` は i18n プラグインが表示言語に合わせて設定する。翻訳がない言語は `en` にする
 - Hiragino Sans は同じ `font-weight` でも 1 段階太いウェイトが割り当てられるため使わず、Hiragino Kaku Gothic ProN を使う
 - San Francisco は名前では指定できない（`.SF NS` などの内部名も効かない）。通常は `system-ui` で指定する。日本語表示時は `system-ui` を和文フォントより前に置けないため、Mac 向けの別名 `-apple-system`（Safari・Firefox）と `BlinkMacSystemFont`（Chrome）を使う
+
+## Helvetica Neue を置く理由
+
+小さなラテン文字を上に重ねる結合文字（U+0363〜U+036F。例: `pͪoͣnͬ`）の対策（#146）。San Francisco にもヒラギノにもこれらの字形がなく、Mac の Chrome は対応フォントを自動で選ばずに、縞模様（San Francisco の「字形なし」の記号とみられる）を重ねて表示する。字形を持つ Helvetica Neue を明示すると正しく表示される。
+
+- 通常の文字に影響しないよう、`system-ui` より後ろに置く
+- 日本語以外の表示では、San Francisco にない一部の記号（「♪」など）が Helvetica Neue の字形になる
+- Safari・Firefox・Windows での表示は未確認
 
 ## 日本語表示時の Safari
 

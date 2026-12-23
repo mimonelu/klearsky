@@ -15,7 +15,8 @@
 // フォントファミリー
 // NOTICE: 欧文はウェブフォントを使わず OS のフォント（`system-ui`）に任せる。理由は `dev-docs/features/font.md` を参照
 $font-family-head: "IBM Plex Sans Thai";
-$font-family-tail: system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
+// NOTICE: Helvetica Neue は、San Francisco にもヒラギノにもない結合文字（U+0363 など）が Mac の Chrome で縞模様になるのを防ぐために置く
+$font-family-tail: system-ui, "Helvetica Neue", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji";
 
 // 和文フォント
 // NOTICE: `system-ui` より前に置く。後ろに置くと Windows では和文が OS 任せのフォントになる
