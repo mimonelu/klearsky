@@ -188,14 +188,15 @@ export function useMainViewBootstrap (options: Options) {
 
     // ラベラーの取得
     // `atproto-accept-labelers` 構築のために await している
+    // 他タブのキャッシュから取得済みの場合も、エージェントの作成前に届いていて未設定のことがあるため、必ず設定する
     if (state.myLabeler!.labelers.length === 0) {
       // TODO: これもキャッシュで制御したい
       await state.myLabeler!.updateMyLabelers()
         .then(() => {
-          state.myLabeler!.setAtprotoAcceptLabelers()
           state.myWorker?.setSessionCache("myLabeler", state.myLabeler!.labelers)
         })
     }
+    state.myLabeler!.setAtprotoAcceptLabelers()
 
     changeSetting()
     if (router.currentRoute.value.name === "home") {
