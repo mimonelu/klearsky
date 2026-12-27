@@ -226,7 +226,7 @@ export default async function (
     }
   })
   if (listUris.size > 0) {
-    const lists: Array<TTList> = await this.fetchLists(Array.from(listUris))
+    const lists: Array<TTList> = await this.fetchListsByUris(Array.from(listUris))
     newValues.forEach((value: TTNotificationGroup) => {
       const list: undefined | TTList = lists
         .find((list: TTList) => {

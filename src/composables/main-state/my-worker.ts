@@ -90,6 +90,12 @@ export default class {
         // セッションキャッシュの反映 - マイリスト
         if (sessionCache.myList != null) {
           Util.setArray(this.mainState.myLists!.items, sessionCache.myList)
+
+          // 共有されるのは揃った一覧のみのため、欠けていた場合はこれで解消する
+          if (!this.mainState.myLists!.isLoaded) {
+            this.mainState.myLists!.isLoaded = true
+            this.mainState.myLists!.isIncomplete = false
+          }
           this.mainState.myFeeds!.synchronizeToMyList()
         }
 
@@ -131,6 +137,11 @@ export default class {
   }
 
   setSessionCache (key: string, json: any) {
+    // 一度も揃っていないマイリストは他のタブに共有しない
+    if (key === "myList" && !this.mainState.myLists!.isLoaded) {
+      return
+    }
+
     const value = Util.cloneJson(json)
     if (value == null) {
       return

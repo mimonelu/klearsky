@@ -23,7 +23,7 @@ export default async function (
 
   // 次にリストを取得
   const uris = response.records.map((record) => record.uri)
-  const lists = await this.fetchLists(uris)
+  const lists = await this.fetchListsByUris(uris)
 
   const newLists: Array<TTList> = lists
     .filter((list) => {

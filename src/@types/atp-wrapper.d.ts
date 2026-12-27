@@ -165,6 +165,8 @@ interface TIAtpWrapper {
   fetchListMutes
     (lists: Array<TTList>, limit?: number, cursor?: string): Promise<Error | undefined | string>
   fetchLists
+    (lists: Array<TTList>, actor: string, limit?: number, cursor?: string): Promise<Error | undefined | string>
+  fetchListsByUris
     (lists: string[]): Promise<TTList[]>
   fetchListsWithMembership
     (actor: string, limit?: number, cursor?: string): TIFetchListsWithMembershipResponse

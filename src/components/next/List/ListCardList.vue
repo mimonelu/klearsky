@@ -3,6 +3,7 @@ import { computed, inject, reactive, type ComputedRef } from "vue"
 import { useRouter } from "vue-router"
 import ListCard from "@/components/next/List/ListCard.vue"
 import LoadButton from "@/components/buttons/LoadButton.vue"
+import Loader from "@/components/shells/Loader.vue"
 import SVGIcon from "@/components/images/SVGIcon.vue"
 import Util from "@/composables/util"
 
@@ -40,11 +41,8 @@ function fetchLists (direction: "new" | "old") {
 
 async function updateMylist () {
   Util.blurElement()
-  mainState.myLists!.items.splice(0)
-  mainState.loaderDisplay = true
   await mainState.myLists!.fetchAll()
   mainState.myFeeds!.synchronizeToMyList()
-  mainState.loaderDisplay = false
 
   // セッションキャッシュの更新
   mainState.myWorker!.setSessionCache("myList", mainState.myLists!.items)
@@ -88,6 +86,7 @@ function clicked (list?: TTList) {
       <!-- マイリスト更新ボタン -->
       <button
         class="button--bordered list-card-list__update-button"
+        :disabled="mainState.myLists!.isFetching"
         @click.prevent="updateMylist"
       >
         <SVGIcon name="refresh" />
@@ -104,6 +103,24 @@ function clicked (list?: TTList) {
       </button>
     </div>
 
+    <!-- マイリスト取得中 -->
+    <div
+      v-if="headerDisplay && mainState.myLists!.isFetching"
+      class="list-card-list__loader"
+    >
+      <Loader />
+    </div>
+
+    <!-- マイリスト取得失敗メッセージ -->
+    <div
+      v-else-if="headerDisplay && mainState.myLists!.isIncomplete"
+      class="textlabel list-card-list__incomplete"
+    >
+      <div class="textlabel__text">
+        <SVGIcon name="alert" />{{ $t("myListIncomplete") }}
+      </div>
+    </div>
+
     <LoadButton
       v-if="loaderDisplay"
       direction="new"
@@ -113,7 +130,7 @@ function clicked (list?: TTList) {
 
     <!-- 空リストメッセージ -->
     <div
-      v-if="!processing && state.lists.length === 0"
+      v-if="!processing && state.lists.length === 0 && !(headerDisplay && (mainState.myLists!.isFetching || mainState.myLists!.isIncomplete))"
       class="textlabel list-card-list__nolist"
     >
       <div class="textlabel__text">
@@ -165,6 +182,12 @@ function clicked (list?: TTList) {
     font-size: 0.875rem;
   }
 
+  &__loader {
+    position: relative;
+    min-height: 3rem;
+  }
+
+  &__incomplete,
   &__nolist {
     margin: 1rem;
   }

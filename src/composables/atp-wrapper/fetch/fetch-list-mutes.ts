@@ -40,5 +40,5 @@ export default async function (
     lists.push(...newLists)
   }
 
-  return newLists.length < (limit ?? 1) ? undefined : response.data.cursor
+  return response.data.cursor
 }

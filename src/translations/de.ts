@@ -611,6 +611,7 @@ export default () => ({
   "listBlocking": "Listen-Blockierung",
   "by": "von",
   "myList": "Meine Liste",
+  "myListIncomplete": "Einige Listen konnten nicht geladen werden. Bitte aktualisieren.",
 
   // ============================================================================
   // CHAT
