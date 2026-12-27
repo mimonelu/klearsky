@@ -611,7 +611,6 @@ export default () => ({
   "listBlocking": "Bloquer par liste",
   "by": "par",
   "myList": "Ma liste",
-  "myListConfirmation": "Rafraîchir Ma liste.\nPeut prendre du temps selon le nombre.",
 
   // ============================================================================
   // CHAT

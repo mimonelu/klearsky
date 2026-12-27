@@ -611,7 +611,6 @@ export default () => ({
   "listBlocking": "List blocking",
   "by": "by",
   "myList": "My List",
-  "myListConfirmation": "Refresh My List.\nThis may be a time-consuming process depending on the number of lists, is this OK?",
 
   // ============================================================================
   // CHAT

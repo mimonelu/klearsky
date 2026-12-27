@@ -16,8 +16,6 @@ const props = defineProps<{
   processing?: boolean
 }>()
 
-const $t = inject("$t") as Function
-
 const mainState = inject("state") as MainState
 
 const state = reactive<{
@@ -42,10 +40,6 @@ function fetchLists (direction: "new" | "old") {
 
 async function updateMylist () {
   Util.blurElement()
-  if (!await mainState.openConfirmationPopup({
-    title: $t("confirmation"),
-    text: $t("myListConfirmation"),
-  })) return
   mainState.myLists!.items.splice(0)
   mainState.loaderDisplay = true
   await mainState.myLists!.fetchAll()

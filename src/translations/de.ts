@@ -611,7 +611,6 @@ export default () => ({
   "listBlocking": "Listen-Blockierung",
   "by": "von",
   "myList": "Meine Liste",
-  "myListConfirmation": "Meine Liste aktualisieren.\nDies kann je nach Anzahl der Listen ein zeitaufwändiger Prozess sein, ist das in Ordnung?",
 
   // ============================================================================
   // CHAT
