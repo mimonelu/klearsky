@@ -53,6 +53,7 @@ function onScrolledToBottom () {
       :loaderDisplay="!mainState.isMyProfile()"
       :isCompact="false"
       :processing="listLoading"
+      :myListLoaderDisplay="mainState.isMyProfile()"
       @fetch="fetchLists as unknown"
     />
 

@@ -15,6 +15,9 @@ const props = defineProps<{
   loaderDisplay: boolean
   isCompact: boolean
   processing?: boolean
+
+  // マイリスト取得中のローダーを一覧内に表示するかどうか
+  myListLoaderDisplay?: boolean
 }>()
 
 const mainState = inject("state") as MainState
@@ -46,6 +49,10 @@ async function updateMylist () {
 
   // セッションキャッシュの更新
   mainState.myWorker!.setSessionCache("myList", mainState.myLists!.items)
+
+  if (mainState.myLists!.isIncomplete) {
+    mainState.openErrorPopup("myListIncomplete", "ListCardList/updateMylist")
+  }
 }
 
 function openListEditPopup () {
@@ -105,7 +112,7 @@ function clicked (list?: TTList) {
 
     <!-- マイリスト取得中 -->
     <div
-      v-if="headerDisplay && mainState.myLists!.isFetching"
+      v-if="myListLoaderDisplay && mainState.myLists!.isFetching"
       class="list-card-list__loader"
     >
       <Loader />
@@ -113,10 +120,10 @@ function clicked (list?: TTList) {
 
     <!-- マイリスト取得失敗メッセージ -->
     <div
-      v-else-if="headerDisplay && mainState.myLists!.isIncomplete"
+      v-if="headerDisplay && !mainState.myLists!.isFetching && mainState.myLists!.isIncomplete"
       class="textlabel list-card-list__incomplete"
     >
-      <div class="textlabel__text">
+      <div class="textlabel__text--alert">
         <SVGIcon name="alert" />{{ $t("myListIncomplete") }}
       </div>
     </div>

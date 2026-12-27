@@ -17,6 +17,7 @@ function close () {
   <Popup
     class="my-list-popup"
     :hasCloseButton="true"
+    :loaderDisplay="mainState.myLists!.isFetching"
     @close="close"
   >
     <template #header>
