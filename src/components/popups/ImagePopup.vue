@@ -24,6 +24,7 @@ const state = reactive<{
   mode: boolean
   x: number
   y: number
+  zoomed: boolean
 }>({
   isBlob: computed((): boolean => {
     return props.images[props.index].largeUri.startsWith("blob:")
@@ -32,6 +33,7 @@ const state = reactive<{
   mode: false,
   x: 0.5,
   y: 0.5,
+  zoomed: false,
 })
 
 const blobUrls: string[] = []
@@ -46,6 +48,8 @@ const isTouchDevice = window.matchMedia("(any-pointer: coarse)").matches
 
 onBeforeMount(() => {
   if (isTouchDevice) hideScroll()
+  updateZoomed()
+  window.visualViewport?.addEventListener("resize", updateZoomed)
 
   hotkeys("esc", close)
   hotkeys("left", () => { showImage(- 1) })
@@ -78,9 +82,16 @@ onBeforeUnmount(() => {
   hotkeys.unbind("left")
   hotkeys.unbind("right")
   showScroll()
+  window.visualViewport?.removeEventListener("resize", updateZoomed)
   unmounted = true
   blobUrls.forEach((url) => URL.revokeObjectURL(url))
 })
+
+// ブラウザ標準のピンチで拡大されているかを更新
+function updateZoomed () {
+  // 等倍に戻した時の誤差を許容する
+  state.zoomed = (window.visualViewport?.scale ?? 1) > 1.01
+}
 
 function onPointerDown (event: PointerEvent) {
   pointerType = event.pointerType
@@ -158,6 +169,7 @@ function close () {
   <div
     class="image-popup"
     :data-mode="state.mode"
+    :data-zoomed="state.zoomed"
   >
     <!-- サムネイル画像 -->
     <div
@@ -255,6 +267,12 @@ function close () {
   z-index: 2;
   width: 100%;
   height: 100%;
+
+  // 等倍の間はピンチのみ許可する
+  // NOTICE: iOS では `body` の `overflow: hidden` だけでは背面のページのスクロールを止められない
+  &[data-zoomed="false"] {
+    touch-action: pinch-zoom;
+  }
 }
 
 // サムネイル画像 / ラージ画像
