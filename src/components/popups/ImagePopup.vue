@@ -46,8 +46,16 @@ let pointerType = ""
 // タッチデバイスでは、画像のピンチや移動で背面のページが動かないよう、表示中は常にスクロールを止める
 const isTouchDevice = window.matchMedia("(any-pointer: coarse)").matches
 
+// iOS / iPadOS の判定（ `-webkit-touch-callout` は iOS 系の WebKit のみ対応）
+const isIOS = window.CSS.supports("-webkit-touch-callout", "none")
+
+// ページを固定した時のスクロール位置と URL
+let lockedScrollY = 0
+let lockedHref = ""
+
 onBeforeMount(() => {
   if (isTouchDevice) hideScroll()
+  if (isIOS) lockPage()
   updateZoomed()
   window.visualViewport?.addEventListener("resize", updateZoomed)
 
@@ -82,6 +90,7 @@ onBeforeUnmount(() => {
   hotkeys.unbind("left")
   hotkeys.unbind("right")
   showScroll()
+  if (isIOS) unlockPage()
   window.visualViewport?.removeEventListener("resize", updateZoomed)
   unmounted = true
   blobUrls.forEach((url) => URL.revokeObjectURL(url))
@@ -157,6 +166,32 @@ function showScroll () {
   // TODO: やや危険、別の方法を模索すること
   window.document.body.style.overflowX = ""
   window.document.body.style.overflowY = ""
+}
+
+// NOTICE: iOS では `overflow: hidden` を指定しても、拡大中のドラッグで背面のページがスクロールするため、ページ自体を固定する
+function lockPage () {
+  lockedScrollY = window.scrollY
+  lockedHref = window.location.href
+  const body = window.document.body
+  body.dataset.locked = "true"
+  body.style.position = "fixed"
+  body.style.top = `${- lockedScrollY}px`
+  body.style.left = "0"
+  body.style.width = "100%"
+}
+
+function unlockPage () {
+  const body = window.document.body
+  body.style.position = ""
+  body.style.top = ""
+  body.style.left = ""
+  body.style.width = ""
+
+  // 表示中にページが遷移していた場合は、元の位置に意味がないため戻さない
+  if (window.location.href === lockedHref) {
+    window.scrollTo({ left: 0, top: lockedScrollY, behavior: "instant" })
+  }
+  delete body.dataset.locked
 }
 
 function close () {
@@ -269,7 +304,6 @@ function close () {
   height: 100%;
 
   // 等倍の間はピンチのみ許可する
-  // NOTICE: iOS では `body` の `overflow: hidden` だけでは背面のページのスクロールを止められない
   &[data-zoomed="false"] {
     touch-action: pinch-zoom;
   }

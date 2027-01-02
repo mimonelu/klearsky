@@ -38,6 +38,12 @@ function onScroll () {
   if (target == null) {
     return
   }
+
+  // ページの固定中はスクロール位置が 0 になり、最下部と誤判定するためスルー
+  if (props.isWindow && window.document.body.dataset.locked === "true") {
+    return
+  }
+
   const threshold = 64
   const diff = diffScrollBottom()
   if (diff != null && diff < threshold) {
