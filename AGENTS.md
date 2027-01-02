@@ -78,6 +78,7 @@ Klearsky は AT Protocol（Bluesky）向けの Web クライアント（Vue 3 + 
 - [features/link-card.md](dev-docs/features/link-card.md) — リンクカードの Atmosphere レコードの参照（`associatedRefs`）を投稿時に書く理由と取得元、発行元へのリンクで standard.site の欄を出さない条件、表示側で返る項目。リンクカードの作成や表示を変更する時に読む
 - [features/did-resolution.md](dev-docs/features/did-resolution.md) — 他のユーザーの DID の解決（監査ログと外部リゾルバ）、所属 PDS の取り出し方、did:web を自前で解決しない理由。DID や所属 PDS を扱う処理を変更する時に読む
 - [features/my-lists.md](dev-docs/features/my-lists.md) — マイリストの取得方法（まとめての取得と個別の取得の使い分け）、取得に失敗して欠けた一覧の扱いとタブ間の共有。マイリストの取得や共有を変更する時に読む
+- [features/image-popup.md](dev-docs/features/image-popup.md) — 画像ポップアップの拡大（マウスは原寸表示、タッチはブラウザ標準のピンチ）、ピンチを自前で実装しない理由、viewport でズームを禁止しない理由。画像ポップアップの操作や viewport の指定を変更する時に読む
 - [references/atproto-spaces.md](dev-docs/references/atproto-spaces.md) — Atproto Spaces（非公開データ）の仕組み、OAuth の権限（今の権限では使えず、変更が必須）、Klearsky で使う場合の方針（自分のデータだけを扱う）と制約。非公開データや `space:` の権限を扱う時に読む
 
 ## ドキュメントの更新ルール

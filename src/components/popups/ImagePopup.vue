@@ -38,7 +38,15 @@ const blobUrls: string[] = []
 
 let unmounted = false
 
+// 直前の入力の種類（ `mousedown` がタッチ由来かの判定用）
+let pointerType = ""
+
+// タッチデバイスでは、画像のピンチや移動で背面のページが動かないよう、表示中は常にスクロールを止める
+const isTouchDevice = window.matchMedia("(any-pointer: coarse)").matches
+
 onBeforeMount(() => {
+  if (isTouchDevice) hideScroll()
+
   hotkeys("esc", close)
   hotkeys("left", () => { showImage(- 1) })
   hotkeys("right", () => { showImage(1) })
@@ -69,41 +77,41 @@ onBeforeUnmount(() => {
   hotkeys.unbind("esc")
   hotkeys.unbind("left")
   hotkeys.unbind("right")
+  showScroll()
   unmounted = true
   blobUrls.forEach((url) => URL.revokeObjectURL(url))
 })
 
-function startDrag (event: MouseEvent | TouchEvent) {
-  const e = (event as TouchEvent).touches != null
-    ? (event as TouchEvent).touches[0]
-    : event as MouseEvent
+function onPointerDown (event: PointerEvent) {
+  pointerType = event.pointerType
+}
+
+// NOTICE: タッチ操作の拡大はブラウザ標準のピンチに任せるため、ドラッグはマウス操作でのみ行う
+function startDrag (event: MouseEvent) {
+  // タップ後にブラウザが発火する `mousedown` はスルー
+  if (pointerType === "touch") return
 
   // 右クリックはスルー
-  if ((e as MouseEvent).button != null && (e as MouseEvent).button !== 0) return
+  if (event.button !== 0) return
 
   state.mode = true
-  state.x = (e.clientX / window.innerWidth)
-  state.y = (e.clientY / window.innerHeight)
+  state.x = (event.clientX / window.innerWidth)
+  state.y = (event.clientY / window.innerHeight)
   hideScroll()
 }
 
-function moveDrag (event: MouseEvent | TouchEvent) {
-  if (!state.mode || (
-    (event as MouseEvent).buttons != null &&
-    (event as MouseEvent).buttons !== 1)
-  ) return
-  const e = (event as TouchEvent).touches != null
-    ? (event as TouchEvent).touches[0]
-    : event as MouseEvent
-  state.x = (e.clientX / window.innerWidth)
-  state.y = (e.clientY / window.innerHeight)
+function moveDrag (event: MouseEvent) {
+  if (!state.mode || event.buttons !== 1) return
+  state.x = (event.clientX / window.innerWidth)
+  state.y = (event.clientY / window.innerHeight)
 }
 
 function endDrag () {
+  if (!state.mode) return
   state.x = 0.5
   state.y = 0.5
   state.mode = false
-  showScroll()
+  if (!isTouchDevice) showScroll()
 }
 
 function showImage (indexAdding: number) {
@@ -142,7 +150,6 @@ function showScroll () {
 
 function close () {
   Util.blurElement()
-  showScroll()
   emit("close")
 }
 </script>
@@ -165,12 +172,10 @@ function close () {
         });
         background-position: ${state.x * 100}% ${state.y * 100}%;
       `"
+      @pointerdown="onPointerDown"
       @mousedown.prevent="startDrag"
-      @touchstart.prevent="startDrag"
       @mousemove.prevent="moveDrag"
-      @touchmove.prevent="moveDrag"
       @mouseup="endDrag"
-      @touchend="endDrag"
     >
       <!-- ラージ画像 -->
       <div
@@ -250,9 +255,6 @@ function close () {
   z-index: 2;
   width: 100%;
   height: 100%;
-
-  // タッチジェスチャーを無効化
-  touch-action: none;
 }
 
 // サムネイル画像 / ラージ画像
@@ -264,9 +266,6 @@ function close () {
   position: relative;
   width: 100%;
   height: 100%;
-
-  // タッチジェスチャーを無効化
-  touch-action: none;
 
   // 補間アニメーションは重くなるため撤去
   // transition: background-position 100ms ease-out;
